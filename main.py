@@ -1,5 +1,8 @@
+from crawl import get_heading_from_html, get_first_paragraph_from_html
+
 def main():
-    print("Hello from web-crawler!")
+    pass
+   
 
 
 if __name__ == "__main__":
