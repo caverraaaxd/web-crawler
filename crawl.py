@@ -1,6 +1,8 @@
+import requests
 from urllib.parse import urlsplit, urljoin
 from bs4 import BeautifulSoup, Tag
 from typing import TypedDict
+
 
 class PageData(TypedDict):
     url: str
@@ -75,3 +77,19 @@ def extract_page_data(html: str, page_url: str) -> PageData:
         "outgoing_links": get_urls_from_html(html, page_url),
         "image_urls": get_images_from_html(html, page_url)
     }
+
+
+
+def get_html(url: str) -> str:
+    try:
+        r = requests.get(url, headers={"User-Agent": "BootCrawler/1.0"})
+    except Exception as e:
+        raise Exception(f"Failed to fetch {url}: {e}")
+
+    if r.status_code >= 400:
+        raise Exception(f"HTTP error: {r.status_code}")
+
+    if "text/html" not in r.headers.get('content-type', ''):
+        raise Exception(f"Content-Type header is not 'text/html'")
+
+    return r.text
