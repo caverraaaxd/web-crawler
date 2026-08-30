@@ -93,3 +93,34 @@ def get_html(url: str) -> str:
         raise Exception(f"Content-Type header is not 'text/html'")
 
     return r.text
+
+def crawl_page(base_url: str, current_url: str=None, page_data: dict[str, PageData] | None=None) -> dict[str, PageData]:
+    if current_url is None:
+        current_url = base_url
+    if page_data is None:
+        page_data = {}
+
+    parsed_base_url = urlsplit(base_url)
+    parsed_current_url = urlsplit(current_url)
+
+    if parsed_base_url.netloc != parsed_current_url.netloc:
+        return
+
+    normalized_current_url = normalize_url(current_url)
+
+    if normalized_current_url in page_data.keys():
+        return
+
+    html = get_html(current_url)
+    if html is None:
+        return page_data
+    print(html)
+
+    page_data.update({normalized_current_url: extract_page_data(html, normalized_current_url)})
+
+    urls = get_urls_from_html(html, base_url)
+
+    for url in urls:
+        crawl_page(base_url, url, page_data)
+
+    return page_data
