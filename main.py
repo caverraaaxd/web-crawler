@@ -1,7 +1,8 @@
 import sys
 import asyncio
-from crawl import get_heading_from_html, get_first_paragraph_from_html, get_urls_from_html, crawl_site_async
 from pprint import pprint
+from crawl import get_heading_from_html, get_first_paragraph_from_html, get_urls_from_html, crawl_site_async
+from json_report import write_json_report
 
 
 async def main():
@@ -22,10 +23,9 @@ async def main():
     base_url = sys.argv[1]
     max_concurrency = int(sys.argv[2])
     max_pages = int(sys.argv[3])
-    result = await crawl_site_async(base_url, max_concurrency, max_pages)
-    print(f"Number of pages visited: {len(result)}\n")
-    for page in result.values():
-        print(page)
+    page_data = await crawl_site_async(base_url, max_concurrency, max_pages)
+    write_json_report(page_data)
+    
         
 
 

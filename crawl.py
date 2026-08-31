@@ -104,8 +104,6 @@ class AsyncCrawler:
             if self.should_stop:
                 return False
 
-            
-            
             if len(self.page_data) >= self.max_pages:
                 self.should_stop = True
                 print(f"Reached maximum number of pages to crawl.")
